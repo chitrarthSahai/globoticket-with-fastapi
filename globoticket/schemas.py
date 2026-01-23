@@ -9,3 +9,9 @@ class Event(BaseModel):
     product_code: str
     date: datetime.date
     price: decimal.Decimal
+    name: str
+    artist: str
+    published: bool
+    image: str
+    content: str
+

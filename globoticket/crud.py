@@ -1,6 +1,7 @@
-from select import select
+# from select import select
 
 from sqlalchemy.orm import Session
+from sqlalchemy import select
 
 from globoticket.models import DBEvent
 
@@ -11,4 +12,4 @@ def get_dbevent(id: int, db: Session) -> DBEvent:
 
 def get_all_dbevents(db: Session) -> list[DBEvent]:
     """Retrieve all events from the database."""
-    return db.execute(select(DBEvent)).scalars()
+    return db.execute(select(DBEvent)).scalars().all()
